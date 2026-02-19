@@ -1,8 +1,10 @@
 import flet as ft
 from core.app import App
+import asyncio
 
-def main(page: ft.Page):
-    App(page)
+async def main(page: ft.Page):
+    app = App(page)
+    await page.push_route("/publications")
 
 
 if __name__ == "__main__":

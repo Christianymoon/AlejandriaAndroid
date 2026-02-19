@@ -1,22 +1,21 @@
-import requests
-
+import httpx
 
 BASE_URL = "http://localhost:8000/"
 
 class APIFunctions:
     def __init__(self):
-        self.session = requests.Session()
+        self.client = httpx.AsyncClient()
 
-    def get_publications(self):
-        response = self.session.get(f"{BASE_URL}publications/")
+    async def get_publications(self):
+        response = await self.client.get(f"{BASE_URL}publications/")
         return response.json()
 
-    def get_movements(self):
-        response = self.session.get(f"{BASE_URL}movements/")
+    async def get_movements(self):
+        response = await self.client.get(f"{BASE_URL}movements/")
         return response.json()
 
     # Inventories
 
-    def get_inventories(self):
-        response = self.session.get(f"{BASE_URL}inventory/")
-        return response.json()
+    async def get_inventories(self):
+        response = await self.client.get(f"{BASE_URL}inventory/")
+        return response.json()  

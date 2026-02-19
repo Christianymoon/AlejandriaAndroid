@@ -1,6 +1,6 @@
 import flet as ft
 from core.config import AppConfig
-from ui.views.publications_view import PublicationsView
+from ui.views.publications_view import PublicationsView, AddPublicationView
 from ui.views.inventories_view import InventoriesView
 from ui.views.movements_view import MovementsView
 from ui.views.users_view import UsersView
@@ -17,8 +17,6 @@ class App:
         self.page.on_route_change = self._load_views
         self.navigation_bar = Navbar(self.navbar_change)
         self.page.on_view_pop = self.view_pop
-        self.page.go("/publications")
-        
     
     def _setup_page(self):
         self.page.title = self.config.WINDOW_TITLE
@@ -28,35 +26,49 @@ class App:
         self.page.padding = 0
         self.page.spacing = 0
 
-    def navbar_change(self, e: ft.ControlEvent):
+    async def navbar_change(self, e: ft.ControlEvent):
         value = e.control.selected_index
         if value == 0:
-            self.page.go("/publications")
+            await self.page.push_route("/publications")
         elif value == 1:
-            self.page.go("/inventories")
+            await self.page.push_route("/inventories")
         elif value == 2:
-            self.page.go("/movements")
+            await self.page.push_route("/movements")
         elif value == 3:
-            self.page.go("/users")
+            await self.page.push_route("/users")
 
-    def view_pop(self, e: ft.ViewPopEvent):
+    async def view_pop(self, e: ft.ViewPopEvent):
         self.page.views.pop()
         top_view = self.page.views[-1]
-        self.page.go(top_view.route)
+        await self.page.push_route(top_view.route)
 
-    def get_view(self, route: str):
+    async def get_view(self, route: str):
+        # PUBLICATIONS 
+
         if route == "/publications":
+            view = PublicationsView(self.config, self.page)
             return ft.View(
                 route="/publications",
-                controls=[PublicationsView(self.config)],
+                controls=[await view.build()],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Publicaciones")
             )
+
+        if route == "/add_publication":
+            view = AddPublicationView(self.config, self.page)
+            return ft.View(
+                route="/add_publication",
+                controls=[await view.build()],
+                bgcolor=self.config.BG_COLOR,
+                navigation_bar=self.navigation_bar,
+                appbar=Appbar("Agregar Publicacion")
+            )
+
         elif route == "/inventories":
             return ft.View(
                 route="/inventories",
-                controls=[InventoriesView(self.config)],
+                controls=[InventoriesView(self.config, self.page)],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Inventarios")
@@ -64,7 +76,7 @@ class App:
         elif route == "/movements":
             return ft.View(
                 route="/movements",
-                controls=[MovementsView(self.config)],
+                controls=[MovementsView(self.config, self.page)],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Movimientos")
@@ -72,13 +84,13 @@ class App:
         elif route == "/users":
             return ft.View(
                 route="/users",
-                controls=[UsersView(self.config)],
+                controls=[UsersView(self.config, self.page)],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Usuarios")
             )
 
-    def _load_views(self, e: ft.RouteChangeEvent):
+    async def _load_views(self, e: ft.RouteChangeEvent):
         self.page.views.clear()
-        self.page.views.append(self.get_view(e.route))
+        self.page.views.append(await self.get_view(e.route))
         self.page.update()

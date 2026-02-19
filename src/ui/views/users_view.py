@@ -6,11 +6,9 @@ class UsersView(ft.Container):
         super().__init__()
         self.config = config
         self.expand = True
-        self._init()
-
-    def _init(self):
         self.content = ft.Column(
             controls=[
                 ft.Text("Aqui puedes ver los usuarios"),
             ],
         )
+
