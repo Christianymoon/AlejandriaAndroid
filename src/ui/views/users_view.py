@@ -1,14 +1,14 @@
 import flet as ft 
 from core.config import AppConfig
 
-class UsersView(ft.Container):
-    def __init__(self, config: AppConfig):
-        super().__init__()
-        self.config = config
-        self.expand = True
-        self.content = ft.Column(
-            controls=[
-                ft.Text("Aqui puedes ver los usuarios"),
-            ],
-        )
+class UsersView:
+    def __init__(self, config: AppConfig, page: ft.Page):
+        self.config = config 
+        self.page = page
 
+    async def build(self):
+        return ft.Container(
+            content=ft.Column(
+                [ft.Text("Users View")]
+            )
+        )

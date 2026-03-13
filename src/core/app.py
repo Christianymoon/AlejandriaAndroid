@@ -66,25 +66,28 @@ class App:
             )
 
         elif route == "/inventories":
+            view = InventoriesView(self.config, self.page)
             return ft.View(
                 route="/inventories",
-                controls=[InventoriesView(self.config, self.page)],
+                controls=[await view.build()],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Inventarios")
             )
         elif route == "/movements":
+            view = MovementsView(self.config, self.page)
             return ft.View(
                 route="/movements",
-                controls=[MovementsView(self.config, self.page)],
+                controls=[await view.build()],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Movimientos")
             )
         elif route == "/users":
+            view = UsersView(self.config, self.page)
             return ft.View(
                 route="/users",
-                controls=[UsersView(self.config, self.page)],
+                controls=[await view.build()],
                 bgcolor=self.config.BG_COLOR,
                 navigation_bar=self.navigation_bar,
                 appbar=Appbar("Usuarios")

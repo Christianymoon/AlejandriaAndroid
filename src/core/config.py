@@ -14,6 +14,6 @@ class AppConfig:
 
     BG_COLOR = "#1E1E1E"  # Softer background (Slate 50)
     FG_COLOR = "#6366F1"  # Harmonious Indigo accent
-    ACCENT_COLOR = "#F5F5F5"  # Soft Neutral 100
+    ACCENT_COLOR = "#252525"  # Soft Neutral 100
     TEXT_PRIMARY = "#F1F5F9"  # Light text for contrast on accent colors
     TEXT_SECONDARY = "#475569"  # Muted Dark Slate for secondary text
